@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Rathi</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(#fff0f5, #ffe4ec);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Georgia', serif;
+}
+
+.container {
+    text-align: center;
+}
+
+.flower {
+    width: 140px;
+    height: 140px;
+    position: relative;
+    margin: 0 auto;
+}
+
+.petal {
+    width: 70px;
+    height: 70px;
+    background: #ff8fab;
+    border-radius: 70% 70% 0 70%;
+    position: absolute;
+    top: 35px;
+    left: 35px;
+    transform-origin: bottom right;
+    transform: scale(0) rotate(var(--angle));
+    transition: transform 1.2s ease;
+}
+
+.center {
+    width: 26px;
+    height: 26px;
+    background: #ffb703;
+    border-radius: 50%;
+    position: absolute;
+    top: 57px;
+    left: 57px;
+    transform: scale(0);
+    transition: transform 1s ease;
+}
+
+.message {
+    margin-top: 30px;
+    font-size: 18px;
+    color: #333;
+    opacity: 0;
+    transition: opacity 2s ease;
+    line-height: 1.6;
+}
+
+button {
+    margin-top: 22px;
+    padding: 10px 24px;
+    border: none;
+    background: #ff8fab;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    border-radius: 25px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="flower">
+        <div class="petal" style="--angle:0deg"></div>
+        <div class="petal" style="--angle:72deg"></div>
+        <div class="petal" style="--angle:144deg"></div>
+        <div class="petal" style="--angle:216deg"></div>
+        <div class="petal" style="--angle:288deg"></div>
+        <div class="center"></div>
+    </div>
+
+    <button onclick="bloom()">Tap gently</button>
+
+    <div class="message" id="msg">
+        Happy Belated Birthday, <strong>Rathi</strong>.<br>
+        Some moments arrive late,<br>
+        but the feelings behind them are always real.<br>
+        This one blooms just for you.
+    </div>
+
+    <audio id="music" loop>
+        <source src="https://cdn.pixabay.com/download/audio/2022/10/25/audio_6f1b8f6bb4.mp3" type="audio/mpeg">
+    </audio>
+
+</div>
+
+<script>
+function bloom() {
+    const petals = document.querySelectorAll('.petal');
+    petals.forEach((petal, index) => {
+        setTimeout(() => {
+            petal.style.transform = `scale(1) rotate(${petal.style.getPropertyValue('--angle')})`;
+        }, index * 350);
+    });
+
+    setTimeout(() => {
+        document.querySelector('.center').style.transform = 'scale(1)';
+    }, petals.length * 350);
+
+    setTimeout(() => {
+        document.getElementById('msg').style.opacity = '1';
+    }, petals.length * 350 + 400);
+
+    const music = document.getElementById('music');
+    music.volume = 0.25;
+    music.play();
+}
+</script>
+
+</body>
+</html>
